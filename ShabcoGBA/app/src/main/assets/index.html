@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shabco Build Assist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product: a shipped construction app, confident and calm
+   IDEA a site hoarding + hard hat: concrete grey, black, safety yellow on the one thing to act on
+   PICTURE the phone itself, running the app; live CCTV scene drawn as a building under construction
+   COLOUR white/concrete #e4e3df, black #111, safety yellow #ffd400, go green #1f9d55 only for approved
+   TYPE Hanken Grotesk throughout
+   LAYOUT laptop: modest title + role switch left, phone right; phone: switch on top, app fills screen */
+:root{color-scheme:light dark;--bg:light-dark(#e4e3df,#151514);--ink:light-dark(#111,#f1f0ec);--mut:light-dark(#5d5c57,#a9a8a2);--card:light-dark(#fff,#222220);--line:light-dark(#d6d5d0,#34332f);--y:#ffd400;--yk:#111;--ok:light-dark(#1f7a45,#4fcf86);--bad:light-dark(#b42318,#ff7a6e);--app:light-dark(#f4f3ef,#1b1b1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<meta name="theme-color" content="#ffd400">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>@media(max-width:760px){.side h1{display:none}.side{padding-top:12px}.phone{height:calc(100svh - 66px)}}</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,56px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(24px,5vw,72px);align-items:start}
+.side h1{font-size:clamp(32px,4.2vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.side p{color:var(--mut);max-width:34em;margin:0 0 22px}
+.roles{display:grid;gap:10px;margin-bottom:24px}
+.role{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;min-height:44px}
+.role b{display:block;font-size:17px}.role span{color:var(--mut);font-size:14px}
+.role i{flex:none;width:40px;height:40px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:800}
+.role[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 6px 0 0 var(--y)}
+.role[aria-pressed=true] i{background:var(--y);color:var(--yk)}
+.flow{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:16px}
+.flow ol{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:8px 0 0;list-style:none}
+.flow li{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.note{font-size:13px;color:var(--mut);margin-top:14px}
+.phone{position:sticky;top:20px;width:400px;height:min(820px,calc(100svh - 40px));min-height:640px;border-radius:46px;background:#0c0c0c;padding:12px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--app);display:flex;flex-direction:column}
+.sbar{display:flex;justify-content:space-between;padding:12px 26px 4px;font-size:14px;font-weight:700}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr) 380px}.phone{width:380px}}
+@media(max-width:760px){.wrap{grid-template-columns:1fr;padding:0}.side{padding:18px 16px 4px}.side p,.flow,.note{display:none}.side h1{font-size:28px;margin-bottom:10px}.roles{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}.role{padding:8px;justify-content:center}.role i,.role span{display:none}.role b{font-size:15px}.phone{position:relative;top:0;width:100%;height:calc(100svh - 120px);min-height:600px;border-radius:0;padding:0;background:none;box-shadow:none}.screen{border-radius:0}.sbar{display:none}}
+</style>
+<div class="wrap">
+  <div class="side">
+    <h1>Shabco Global Build Assist</h1>
+    <p>Work here, build there, track anywhere. One app with three views from the S‑GBA plan: clients and NRIs follow their build, vendors execute and get paid, and Shabco HQ approves every milestone. Tap through it.</p>
+    <div class="roles" role="group" aria-label="Choose app view">
+      <button class="role" data-role="client" aria-pressed="true"><i>C</i><div><b>Client</b><span>Property owners and NRIs</span></div></button>
+      <button class="role" data-role="vendor" aria-pressed="false"><i>V</i><div><b>Vendor</b><span>Contractors, engineers, architects</span></div></button>
+      <button class="role" data-role="admin" aria-pressed="false"><i>A</i><div><b>Admin</b><span>Shabco HQ control centre</span></div></button>
+    </div>
+    <div class="flow">Every milestone runs the closed loop:
+      <ol><li>Client</li><li>App</li><li>Admin</li><li>Vendor</li><li>QC engineer</li><li>Payment</li><li>Client dashboard</li></ol>
+    </div>
+    <div class="note">Prototype. Projects, names, rates and figures are sample data; deposit slabs and refund rules follow the DPR.</div>
+  </div>
+  <div class="phone"><div class="screen" id="scr">
+    <div class="sbar"><span id="clk">9:41</span><span>5G ▪▪▪ 82%</span></div>
+    <header class="top" id="top"></header>
+    <main class="body" id="main"></main>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="toast" id="toast" role="status"></div>
+  </div></div>
+</div>
+
+<style>
+.top{padding:10px 20px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h2{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin:0}
+.top small{display:block;color:var(--mut);font-size:13px}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--app);display:grid;place-items:center;font-weight:800;font-size:15px}
+.body{flex:1;overflow-y:auto;padding:0 16px 18px;-webkit-overflow-scrolling:touch}
+.tabs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);background:var(--card);padding:6px 6px 14px}
+.tab{background:none;border:0;padding:6px 2px;min-height:50px;font-size:12px;font-weight:600;color:var(--mut);display:grid;justify-items:center;gap:2px}
+.tab svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tab[aria-current=page]{color:var(--ink)}
+.tab[aria-current=page] svg{background:var(--y);stroke:var(--yk);border-radius:8px;width:40px;padding:2px 9px}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:12px;border:1px solid var(--line)}
+.hero{background:#111;color:#f4f3ef;border:0}
+.hero .k{color:#bdbcb6}
+.k{font-size:13px;color:var(--mut)}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05;white-space:nowrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar{height:10px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--y);border-radius:99px}
+.h3{font-size:17px;font-weight:700;margin:18px 4px 8px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:0 16px;font-weight:700;background:var(--y);color:var(--yk)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.pill{font-size:12px;font-weight:700;border-radius:99px;padding:3px 9px;white-space:nowrap;background:var(--bg)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.y{background:var(--y);color:var(--yk)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.ms{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;position:relative;padding-bottom:16px}
+.ms:not(:last-child)::before{content:"";position:absolute;left:13px;top:28px;bottom:0;width:2px;background:var(--line)}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:13px;font-weight:800}
+.dot.done{background:var(--ink);border-color:var(--ink);color:var(--app)}
+.dot.now{background:var(--y);border-color:var(--y);color:var(--yk)}
+.ms b{display:block}.ms .act{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.live{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#2b3a44;margin-bottom:10px}
+.live svg{position:absolute;inset:0;width:100%;height:100%}
+.rec{position:absolute;left:12px;top:10px;font-size:12px;font-weight:700;color:#fff;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:99px}
+.rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;margin-right:6px;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.cams{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.cams button{flex:none;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 14px;font-weight:600;font-size:14px}
+.cams button[aria-pressed=true]{background:var(--ink);color:var(--app);border-color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 14px}
+.seg button{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-size:14px;font-weight:600;padding:4px}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--y);color:var(--yk)}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=range]{width:100%;accent-color:#111;height:32px}
+.inp{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.li:last-child{border-bottom:0}
+.li span:last-child{white-space:nowrap;font-weight:700}
+.chat{display:flex;flex-direction:column;gap:8px}
+.msg{max-width:82%;padding:10px 13px;border-radius:16px;font-size:15px;background:var(--card);border:1px solid var(--line)}
+.msg.me{align-self:flex-end;background:var(--ink);color:var(--app);border-color:var(--ink)}
+.msg small{display:block;font-size:12px;opacity:.65;margin-top:3px}
+.compose{display:flex;gap:8px;margin-top:12px;position:sticky;bottom:0;background:var(--app);padding-top:8px}
+.badge{display:flex;gap:12px;align-items:center}
+.badge .seal{flex:none;width:64px;height:64px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;color:var(--mut);font-size:14px;display:block;cursor:pointer}
+.drop input{display:none}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.thumbs img,.thumbs div{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--bg)}
+.toast{position:absolute;left:16px;right:16px;bottom:86px;background:#111;color:#fff;border-radius:14px;padding:12px 14px;font-size:14px;font-weight:600;transform:translateY(20px);opacity:0;pointer-events:none;transition:.25s}
+.toast.on{transform:none;opacity:1}
+.stars{color:#e0a800;letter-spacing:1px;white-space:nowrap}
+</style>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const lakh=n=>n>=1e7?"₹"+(n/1e7).toFixed(2)+" Cr":"₹"+(n/1e5).toFixed(1)+" L";
+const IC={home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',cam:'<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',up:'<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14c2 1 3 3 3 6"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-5M12 16V8M16 16v-8"/>'};
+
+/* sample state */
+const S={role:"client",tab:"home",cam:0,drone:false,
+ type:1,area:3200,floors:2,spec:1,
+ ms:[{n:"Foundation & plinth",amt:1640000,st:"paid",d:"Paid 12 Aug"},{n:"Ground floor slab",amt:2180000,st:"paid",d:"Paid 28 Sep"},{n:"First floor slab",amt:2180000,st:"qc",d:"QC passed by Er. Arun V. · 2 Dec"},{n:"Brickwork & plastering",amt:1960000,st:"todo",d:"Due 20 Jan"},{n:"Finishes & handover",amt:2290000,st:"todo",d:"Due 30 Apr"}],
+ chat:[{me:0,t:"Good evening. First floor slab cured 7 days, cube test results uploaded to Documents.",h:"Shabco PM · 6:10 pm"},{me:1,t:"Thanks. Can I see the east side from the drone tomorrow?",h:"You · 6:24 pm"},{me:0,t:"Yes, drone round is at 10 am IST. I'll pin the clip here.",h:"Shabco PM · 6:26 pm"}],
+ inv:[{p:"Luxury villa, Lakkidi",seg:1,boq:"BOQ v3 · 214 items",due:"Start 15 Dec",st:"new"},{p:"Twin homes, Peruvayal",seg:0,boq:"BOQ v1 · 128 items",due:"Start 5 Jan",st:"new"}],
+ done:4,photos:[],
+ bills:[{n:"RA bill 3 · First floor slab",a:2180000,st:"Awaiting QC"},{n:"RA bill 2 · Ground floor slab",a:2180000,st:"Paid"}],
+ queue:[{p:"Villa, Chevayur",v:"Malabar Constructions",m:"First floor slab",a:2180000,ok:false},{p:"Clinic fit-out, Kozhikode",v:"Ameen Interiors",m:"Gypsum ceiling",a:640000,ok:false},{p:"Home, Manjeri",v:"KR Builders",m:"Plinth beam",a:910000,ok:false}]};
+
+const SEG=["Normal residential","Luxury residential","Small commercial","Large commercial"];
+const DEP=[[5e5,5e5,1e5],[1e6,1e6,2.5e5],[15e5,1e6,3e5],[2e6,15e5,5e5]];
+const TYPES=[{n:"Home",r:2200},{n:"Luxury villa",r:3400},{n:"Commercial",r:2800}];
+const SPEC=[{n:"Standard",m:.9},{n:"Premium",m:1},{n:"Signature",m:1.25}];
+const CAMS=["Front gate","First floor","Rear yard"];
+
+const TABS={client:[["home","Home"],["calc","Estimate"],["flag","Milestones"],["cam","Live"],["chat","Chat"]],
+ vendor:[["home","Home"],["mail","Invites"],["up","Upload"],["bill","Bills"],["shield","Deposit"]],
+ admin:[["grid","Overview"],["check","Approvals"],["users","Vendors"],["chart","Reports"]]};
+const TOP={client:["Good evening, Rashid","Villa · Chevayur, Kozhikode","RK"],vendor:["Malabar Constructions","Luxury residential contractor","MC"],admin:["Shabco HQ","Control centre · Admin","SH"]};
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2200)}
+const paid=()=>S.ms.filter(m=>m.st==="paid").reduce((a,m)=>a+m.amt,0);
+const total=()=>S.ms.reduce((a,m)=>a+m.amt,0);
+
+function scene(){
+ const c=S.drone?3:S.cam;const sky=["#9cc3d9","#b7cfdc","#a9c6d6","#8fb6cc"][c];
+ const floors=S.ms.filter(m=>m.st!=="todo").length;
+ let b="";for(let i=0;i<Math.min(floors,3);i++){const y=230-i*52;b+=`<rect x="120" y="${y-44}" width="170" height="44" fill="#c9c6bd"/><rect x="112" y="${y-50}" width="186" height="8" fill="#8f8c84"/>${[0,1,2].map(k=>`<rect x="${140+k*52}" y="${y-36}" width="26" height="22" fill="#5d6870"/>`).join("")}`}
+ const scaf=[0,1,2,3,4].map(k=>`<line x1="${104+k*50}" y1="232" x2="${104+k*50}" y2="${232-floors*56}" stroke="#d8a400" stroke-width="3"/>`).join("");
+ const tilt=S.drone?'transform="translate(200 160) scale(0.8) translate(-200 -150)"':(c===1?'transform="translate(-40 10) scale(1.15)"':c===2?'transform="scale(-1 1) translate(-400 0)"':"");
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#e8efe9"/></linearGradient></defs><rect width="400" height="300" fill="url(#sk)"/><path d="M0 200 Q80 170 160 190 T400 180V300H0z" fill="#6f9a72"/><path d="M0 220 Q120 200 240 215 T400 210V300H0z" fill="#4f7d56"/><g ${tilt}><rect x="60" y="232" width="300" height="70" fill="#8b7a63"/>${scaf}${b}<rect x="300" y="120" width="6" height="112" fill="#ffd400"/><rect x="236" y="116" width="120" height="6" fill="#ffd400"/><line x1="340" y1="122" x2="340" y2="160" stroke="#333" stroke-width="2"/><rect x="330" y="160" width="20" height="10" fill="#555"/><circle cx="90" cy="226" r="7" fill="#ffd400"/><rect x="84" y="232" width="12" height="18" fill="#e46a1f"/></g><text x="388" y="290" text-anchor="end" font-size="12" fill="#fff" font-family="Hanken Grotesk">04 Dec 2026 · ${S.drone?"Drone":"CAM "+(c+1)}</text></svg>`;
+}
+
+const V={
+client:{
+ home:()=>{const p=paid(),t=total(),pct=Math.round(S.ms.filter(m=>m.st!=="todo").length/S.ms.length*100),nx=S.ms.find(m=>m.st!=="paid");
+  return `<div class="card hero"><div class="row"><span class="k">Luxury villa · 3,200 sq ft · G+1</span><span class="pill y">On track</span></div><div class="big" style="margin-top:8px">${pct}% built</div><div class="bar"><i style="width:${pct}%"></i></div><div class="row k"><span>Paid ${lakh(p)} of ${lakh(t)}</span><span>Handover Apr 2027</span></div></div>
+  ${nx?`<div class="card"><div class="row"><span class="k">Next milestone</span><span class="pill ${nx.st==="qc"?"ok":""}">${nx.st==="qc"?"QC passed":"Upcoming"}</span></div><div style="font-size:19px;font-weight:700;margin:4px 0 2px">${nx.n}</div><div class="row"><span class="k">${nx.d}</span><b style="white-space:nowrap">${inr(nx.amt)}</b></div>${nx.st==="qc"?`<button class="btn full" style="margin-top:12px" data-go="flag">Review and pay</button>`:""}</div>`:""}
+  <button class="live" data-go="cam" style="display:block;width:100%;border:0;padding:0">${scene()}<span class="rec">Live · CAM 1</span></button>
+  <div class="h3">This week on site</div><div class="card"><div class="li"><span>Workers on site today</span><span>14</span></div><div class="li"><span>Geo-tagged updates</span><span>23</span></div><div class="li"><span>Open snags</span><span>2</span></div><div class="li"><span>Warranty items tracked</span><span>38</span></div></div>`},
+ calc:()=>{const t=TYPES[S.type],sp=SPEC[S.spec],base=S.area*t.r*sp.m,tot=base*(1+0.04*(S.floors-1));
+  const parts=[["Structure",.42],["Masonry & plaster",.16],["Electrical & plumbing",.14],["Finishes",.2],["Design & approvals",.08]];
+  return `<div class="card hero"><span class="k">Estimated build cost</span><div class="big" id="est">${lakh(tot)}</div><div class="k">${inr(tot/S.area)} per sq ft · ${S.floors} floor${S.floors>1?"s":""}</div></div>
+  <div class="card"><label class="f">Project type</label><div class="seg">${TYPES.map((x,i)=>`<button data-type="${i}" aria-pressed="${i===S.type}">${x.n}</button>`).join("")}</div>
+  <label class="f" for="area">Built-up area: <b>${S.area.toLocaleString("en-IN")} sq ft</b></label><input id="area" type="range" min="800" max="20000" step="100" value="${S.area}">
+  <label class="f" for="floors">Floors: <b>${S.floors}</b></label><input id="floors" type="range" min="1" max="5" value="${S.floors}">
+  <label class="f">Specification</label><div class="seg">${SPEC.map((x,i)=>`<button data-spec="${i}" aria-pressed="${i===S.spec}">${x.n}</button>`).join("")}</div></div>
+  <div class="card"><div class="k" style="margin-bottom:4px">Where the money goes</div>${parts.map(([n,f])=>`<div class="li"><span>${n}</span><span>${lakh(tot*f)}</span></div>`).join("")}</div>
+  <button class="btn full" data-act="startproj">Start this project</button><div class="k" style="margin-top:8px">Indicative only. Sample rates; final quote after site visit and BOQ.</div>`},
+ flag:()=>`<div class="card"><div class="row"><span class="k">Released</span><span class="k">Contract value</span></div><div class="row"><b style="font-size:22px">${lakh(paid())}</b><b style="font-size:22px">${lakh(total())}</b></div><div class="bar"><i style="width:${paid()/total()*100}%"></i></div></div>
+  <div class="card">${S.ms.map((m,i)=>`<div class="ms"><div class="dot ${m.st==="paid"?"done":m.st==="qc"?"now":""}">${m.st==="paid"?"✓":i+1}</div><div><div class="row"><b>${m.n}</b><span style="white-space:nowrap;font-weight:700">${lakh(m.amt)}</span></div><span class="k">${m.d}</span>${m.st==="qc"?`<div class="act"><button class="btn" data-pay="${i}">Approve & pay ${lakh(m.amt)}</button><button class="btn ghost" data-go="cam">View site</button></div>`:""}</div></div>`).join("")}</div>
+  <div class="k">Payments are released only after Shabco QC signs off a milestone. Paid via Razorpay with OTP.</div>`,
+ cam:()=>`<div class="live">${scene()}<span class="rec">Live · ${S.drone?"Drone":CAMS[S.cam]}</span></div>
+  <div class="cams">${CAMS.map((n,i)=>`<button data-cam="${i}" aria-pressed="${!S.drone&&S.cam===i}">${n}</button>`).join("")}<button data-drone aria-pressed="${S.drone}">Drone view</button></div>
+  <div class="h3">Documents</div><div class="card">${[["Contract (e-signed)","PDF"],["Approved drawings v4","DWG"],["BOQ v3","XLS"],["Cube test · 1F slab","PDF"],["Warranty: waterproofing 10 yr","Active"]].map(([a,b])=>`<div class="li"><span>${a}</span><span class="pill">${b}</span></div>`).join("")}</div>`,
+ chat:()=>`<div class="chat" id="chat">${S.chat.map(m=>`<div class="msg ${m.me?"me":""}">${esc(m.t)}<small>${esc(m.h)}</small></div>`).join("")}</div>
+  <form class="compose" id="cf"><input class="inp" id="cin" placeholder="Message your project manager" autocomplete="off"><button class="btn">Send</button></form>
+  <button class="btn ghost full" style="margin-top:10px" data-act="video">Start video call</button>`},
+vendor:{
+ home:()=>{const seg=1,dep=DEP[seg][0],ref=dep*0.1*S.done;
+  return `<div class="card hero"><span class="k">Security deposit · ${SEG[seg]}</span><div class="big">${lakh(dep-ref)}</div><div class="bar"><i style="width:${S.done*10}%"></i></div><div class="row k"><span>${S.done} of 10 projects done</span><span>${lakh(ref)} refunded</span></div></div>
+  <div class="grid2"><div class="card"><span class="k">Rating</span><div style="font-size:26px;font-weight:800">4.7</div><span class="stars">★★★★★</span></div><div class="card"><span class="k">On-time</span><div style="font-size:26px;font-weight:800">92%</div><span class="k">last 6 milestones</span></div></div>
+  <div class="h3">Active site</div><div class="card"><div class="row"><b>Villa, Chevayur</b><span class="pill y">Day 118</span></div><div class="k">First floor slab · bill awaiting client release</div><button class="btn full" style="margin-top:12px" data-go="up">Upload today's progress</button></div>
+  <div class="card"><div class="row"><span class="k">Penalties this year</span><span class="pill ok">₹0</span></div></div>`},
+ mail:()=>S.inv.map((v,i)=>`<div class="card"><div class="row"><b style="font-size:18px">${v.p}</b><span class="pill ${v.st==="acc"?"ok":"y"}">${v.st==="acc"?"Accepted":"New"}</span></div><div class="k">${SEG[v.seg]} · ${v.boq} · ${v.due}</div><div class="li"><span>Deposit for this segment</span><span>${lakh(DEP[v.seg][0])}</span></div>${v.st==="acc"?`<div class="k">Contract signed by OTP. Drawings unlocked.</div>`:`<div class="split" style="margin-top:8px"><button class="btn ghost" data-act="boq">View BOQ</button><button class="btn" data-acc="${i}">Accept</button></div>`}</div>`).join("")+`<div class="k">Invitations come from Shabco HQ based on your rating and deposit tier.</div>`,
+ up:()=>`<div class="card"><label class="f" for="msel">Milestone</label><select id="msel" class="inp"><option>First floor slab · curing</option><option>Brickwork · ground floor</option></select>
+  <label class="drop" style="margin-top:12px">Tap to add photos or videos<input type="file" id="ph" accept="image/*,video/*" multiple><br><b>Geo-tag: 11.2741° N, 75.7966° E · Chevayur</b></label>
+  <div class="thumbs" id="th">${S.photos.map(u=>`<img src="${u}" alt="">`).join("")||"<div></div><div></div><div></div>"}</div>
+  <label class="f" for="note">Note for QC</label><textarea id="note" class="inp" rows="3" style="padding:10px;min-height:80px">Slab cured 7 days. Cube test passed 28.4 N/mm².</textarea>
+  <button class="btn full" style="margin-top:12px" data-act="send">Submit update</button></div>`,
+ bill:()=>`<div class="card"><label class="f" for="bn">Bill title</label><input id="bn" class="inp" value="RA bill 4 · Brickwork GF"><label class="f" for="ba">Amount (₹)</label><input id="ba" class="inp" inputmode="numeric" value="980000"><button class="btn full" style="margin-top:12px" data-act="bill">Submit for milestone approval</button></div>
+  <div class="card">${S.bills.map(b=>`<div class="li"><span>${esc(b.n)}<br><span class="k">${esc(b.st)}</span></span><span>${lakh(b.a)}</span></div>`).join("")}</div>`,
+ shield:()=>`<div class="card badge"><svg class="seal" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd400"/><circle cx="32" cy="32" r="22" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="3 3"/><path d="M22 33l7 7 13-15" stroke="#111" stroke-width="5" fill="none"/></svg><div><b>Shabco Certified Partner</b><div class="k">${10-S.done} projects to full refund and badge</div></div></div>
+  <div class="card"><div class="k" style="margin-bottom:6px">Refund ladder · 10% per completed project</div><div style="display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px">${Array.from({length:10},(_,i)=>`<div style="height:34px;border-radius:6px;background:${i<S.done?"var(--y)":"var(--bg)"};display:grid;place-items:center;font-size:12px;font-weight:700;color:${i<S.done?"#111":"var(--mut)"}">${i+1}</div>`).join("")}</div></div>
+  <div class="h3">Deposit slabs</div><div class="card" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><tr><th style="text-align:left">Segment</th><th style="text-align:right">Contr.</th><th style="text-align:right">Engr.</th><th style="text-align:right">Arch.</th></tr>${SEG.map((s,i)=>`<tr style="border-top:1px solid var(--line)"><td style="padding:7px 0">${s}</td>${DEP[i].map(d=>`<td style="text-align:right;white-space:nowrap">₹${d/1e5} L</td>`).join("")}</tr>`).join("")}</table></div>
+  <div class="k">Certification unlocks priority allocation, lower deposits, premium commercial work and profit sharing.</div>`},
+admin:{
+ grid:()=>{const pend=S.queue.filter(q=>!q.ok).length;
+  return `<div class="grid2">${[["Live projects","38"],["Vendors","126"],["Deposits held","₹7.9 Cr"],["Pending QC",String(pend)]].map(([a,b])=>`<div class="card"><span class="k">${a}</span><div style="font-size:26px;font-weight:800;white-space:nowrap">${b}</div></div>`).join("")}</div>
+  <div class="h3">Delayed milestones by city</div><div class="card">${[["Kozhikode",4,12],["Malappuram",3,9],["Bengaluru",2,11],["Kochi",1,6]].map(([c,d,n])=>`<div class="row" style="font-size:14px;margin-top:6px"><span>${c}</span><span class="k">${d} of ${n}</span></div><div class="bar" style="margin:4px 0 8px"><i style="width:${d/n*100}%;background:#111"></i></div>`).join("")}</div>
+  <button class="btn full" data-go="check">Review ${pend} approvals</button>`},
+ check:()=>S.queue.map((q,i)=>`<div class="card"><div class="row"><b>${q.m}</b><span class="pill ${q.ok?"ok":"y"}">${q.ok?"Released":"QC review"}</span></div><div class="k">${q.p} · ${q.v}</div><div class="li"><span>Geo-tagged photos</span><span>12 ✓</span></div><div class="li"><span>Release to vendor</span><span>${lakh(q.a)}</span></div>${q.ok?"":`<div class="split" style="margin-top:8px"><button class="btn ghost" data-rej="${i}">Send back</button><button class="btn" data-ok="${i}">Pass QC</button></div>`}</div>`).join(""),
+ users:()=>`<div class="card">${[["Malabar Constructions","Contractor",4.7,"₹8.0 L"],["Er. Arun V.","QC engineer",4.9,"₹4.0 L"],["Studio Laterite","Architect",4.6,"₹2.0 L"],["KR Builders","Contractor",3.9,"₹4.5 L"],["Ameen Interiors","Contractor",4.4,"₹13.5 L"]].map(([n,r,s,d])=>`<div class="li"><span><b>${n}</b><br><span class="k">${r} · <span class="stars">★</span> ${s}</span></span><span>${d}</span></div>`).join("")}</div><div class="k">Deposit balance shown after refunds.</div>`,
+ chart:()=>{const Y=[[2025,10,3],[2026,29,12],[2027,94,47],[2028,186,102],[2029,279,167]];
+  return `<div class="card"><span class="k">DPR projection · revenue and profit (₹ Cr)</span>${Y.map(([y,r,p])=>`<div class="row" style="font-size:14px;margin-top:10px"><b>${y}</b><span class="k">${r} / ${p}</span></div><div class="bar" style="margin:4px 0 0"><i style="width:${r/279*100}%;background:var(--ink)"></i></div><div class="bar" style="margin:3px 0 0;height:6px"><i style="width:${p/279*100}%"></i></div>`).join("")}<div class="k" style="margin-top:10px">Black: revenue · yellow: profit</div></div>
+  <div class="card"><div class="li"><span>Project margin</span><span>7–15%</span></div><div class="li"><span>Client tech fee</span><span>5–10%</span></div><div class="li"><span>Seed ask</span><span>₹6.5 Cr for 15%</span></div></div>`}}
+};
+
+function render(){
+ const [h,s,a]=TOP[S.role];$("#top").innerHTML=`<div><small>${s}</small><h2>${h}</h2></div><div class="av">${a}</div>`;
+ $("#tabs").innerHTML=TABS[S.role].map(([k,n])=>`<button class="tab" data-go="${k}" ${k===S.tab?'aria-current="page"':""}><svg viewBox="0 0 24 24">${IC[k]}</svg>${n}</button>`).join("");
+ $("#main").innerHTML=V[S.role][S.tab]();
+ document.querySelectorAll(".role").forEach(b=>b.setAttribute("aria-pressed",b.dataset.role===S.role));
+ const ch=$("#chat");if(ch)$("#main").scrollTop=1e5;
+}
+function go(t){S.tab=t;render();$("#main").scrollTop=0;if(t==="chat")$("#main").scrollTop=1e5}
+
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,[data-go]");if(!b)return;const d=b.dataset;
+ if(d.role){S.role=d.role;S.tab=TABS[d.role][0][0];render();return}
+ if(d.go){go(d.go);return}
+ if(d.type){S.type=+d.type;render()}
+ if(d.spec){S.spec=+d.spec;render()}
+ if(d.cam){S.cam=+d.cam;S.drone=false;render()}
+ if("drone" in d){S.drone=true;render()}
+ if(d.pay){const m=S.ms[+d.pay];m.st="paid";m.d="Paid today";const n=S.ms.find(x=>x.st==="todo");render();toast(`${lakh(m.amt)} released to contractor`)}
+ if(d.acc){S.inv[+d.acc].st="acc";render();toast("Project accepted. Contract sent for OTP e-sign.")}
+ if(d.ok){S.queue[+d.ok].ok=true;render();toast("QC passed. Client notified to release payment.")}
+ if(d.rej){toast("Sent back to vendor with comments.")}
+ const A={startproj:"Project created. A Shabco engineer will call within 24 hours.",video:"Calling your project manager…",boq:"BOQ opened in viewer.",send:"Update submitted with geo-tag. QC engineer notified."};
+ if(d.act==="bill"){const n=$("#bn").value.trim()||"New bill",a=parseFloat($("#ba").value.replace(/[^\d.]/g,""))||0;S.bills.unshift({n,a,st:"Awaiting QC"});render();toast("Bill submitted for milestone approval.")}
+ else if(A[d.act]){toast(A[d.act])}
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="area"||e.target.id==="floors"){S[e.target.id]=+e.target.value;const t=TYPES[S.type],tot=S.area*t.r*SPEC[S.spec].m*(1+0.04*(S.floors-1));$("#est").textContent=lakh(tot);e.target.previousElementSibling.querySelector("b").textContent=e.target.id==="area"?S.area.toLocaleString("en-IN")+" sq ft":S.floors}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="area"||e.target.id==="floors"){const y=$("#main").scrollTop,id=e.target.id;render();$("#main").scrollTop=y;$("#"+id).focus()}
+});
+document.addEventListener("change",e=>{
+ if(e.target.id==="ph"){for(const f of e.target.files){if(f.type.startsWith("image/"))S.photos.push(URL.createObjectURL(f))}S.photos=S.photos.slice(-6);render();toast(`${e.target.files.length} file(s) geo-tagged`)}
+});
+document.addEventListener("submit",e=>{
+ if(e.target.id!=="cf")return;e.preventDefault();const v=$("#cin").value.trim();if(!v)return;
+ const now=new Date(),h=now.getHours()%12||12,m=String(now.getMinutes()).padStart(2,"0"),ap=now.getHours()<12?"am":"pm";
+ S.chat.push({me:1,t:v,h:`You · ${h}:${m} ${ap}`});render();$("#main").scrollTop=1e5;
+ setTimeout(()=>{S.chat.push({me:0,t:"Noted. I'll get back to you with an update from site shortly.",h:"Shabco PM · just now"});if(S.tab==="chat"){render();$("#main").scrollTop=1e5}},1200);
+});
+const tk=()=>{const n=new Date();$("#clk").textContent=n.getHours()+":"+String(n.getMinutes()).padStart(2,"0")};tk();setInterval(tk,30000);
+render();
+}
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
